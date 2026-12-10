@@ -50,6 +50,77 @@
 
 <link rel="stylesheet" href="styles.css" />
 
+<style>
+  /* Homepage first screen: phone number + short enquiry card (WP HQ move 2026-12-10).
+     The homepage had 1 enquiry from 271 visits. Its only form sat at the very bottom,
+     after the FAQ, with eight required fields, and every "Book a Consultation" button
+     on the page led to a banner whose own button opened a mail app. On a phone the
+     first screen carried no phone number at all (styles.css hides .header-actions
+     under 960px). This mirrors the hero card on the ads landing page, which is what
+     broke that page's drought in August, cut to four questions for a browsing visitor.
+     The full form stays at the bottom for anyone who wants to say more. */
+  .hero--split .hero-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items:center;
+    width:100%;
+  }
+  .hero--split .hero-copy{ max-width:680px; }
+  .hero-form-card{
+    background:var(--paper);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-md);
+    padding:clamp(1.5rem, 2.5vw, 2.25rem);
+    color:var(--ink);
+    max-width:520px;
+    justify-self:end;
+    width:100%;
+    scroll-margin-top:6rem; /* #enquire links land below the fixed header */
+  }
+  .hfc-title{ font-family:'Inter',sans-serif; font-size:1.25rem; font-weight:600;
+    letter-spacing:-0.02em; color:var(--ink); margin-bottom:0.4rem; }
+  .hfc-sub{ font-family:'Inter',sans-serif; font-size:0.86rem; color:var(--ink-mute);
+    line-height:1.5; margin-bottom:1.25rem; }
+  .hfc-hint{ font-size:0.78rem; color:var(--ink-mute); margin-top:-0.35rem; }
+  .hfc-contact-row{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0.75rem; }
+  /* styles.css gives .git-form textarea a 120px floor for the long form; here the
+     answer is one sentence. */
+  .hero-form-card .git-form textarea{ min-height:0; }
+  /* .git-form is display:flex in styles.css, which beats the hidden attribute, so
+     without this the form stays on screen under the thank-you after a send. */
+  .hero-form-card .git-form[hidden]{ display:none; }
+  .hfc-trust{ margin-top:1rem; font-size:0.8rem; line-height:1.5; color:var(--ink-mute); }
+  .hfc-trust a{ text-decoration:underline; text-underline-offset:2px; }
+  .git-thankyou{ font-family:'Inter',sans-serif; font-size:0.98rem; line-height:1.6;
+    color:var(--ink-soft); background:var(--paper-deep); border-left:3px solid var(--olive);
+    border-radius:var(--radius); padding:1.1rem 1.25rem; }
+  .git-thankyou a{ color:var(--terracotta); font-weight:600; }
+  /* Mobile header call button. The homepage keeps its menu, so the round call icon
+     sits beside the hamburger rather than replacing it, and comes back with the
+     header whenever the visitor scrolls up. */
+  .header-call{ display:none; }
+  @media (max-width:960px){
+    .header-call{ display:inline-flex; align-items:center; justify-content:center;
+      align-self:center; width:44px; height:44px; border-radius:999px;
+      background:var(--ochre); color:var(--ink); flex-shrink:0;
+      /* .header-row has a 2rem gap; pull back to 1rem so it reads as one group. */
+      margin-left:auto; margin-right:-1rem; }
+  }
+  @media (max-width: 900px){
+    .hero--split .hero-grid{ grid-template-columns:1fr; gap:2rem; }
+    .hero--split .hero-copy{ max-width:none; }
+    .hero-form-card{ justify-self:stretch; max-width:none; }
+  }
+  @media (max-width: 600px){
+    /* The second paragraph is what pushed every call to action below the first
+       screen on a phone. It stays on tablet and desktop. */
+    .hero--split .hero-lede--more{ display:none; }
+    .hero--split .hero-lede{ margin-bottom:1.5rem; }
+    .hfc-contact-row{ grid-template-columns:1fr; }
+  }
+</style>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -140,11 +211,15 @@
     </nav>
 
     <div class="header-actions">
-      <a href="#contact" class="btn btn-pill header-cta">Book a Consultation</a>
-      <a href="#contact" class="header-arrow" aria-label="Book a consultation">
+      <a href="#enquire" class="btn btn-pill header-cta">Book a Consultation</a>
+      <a href="#enquire" class="header-arrow" aria-label="Book a consultation">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>
       </a>
     </div>
+
+    <a href="tel:+61401500778" class="header-call" aria-label="Call 0401 500 778">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
 
     <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
       <span></span><span></span><span></span>
@@ -158,15 +233,16 @@
       <li><a href="projects.html">Projects</a></li>
       <li><a href="faq.html">FAQ</a></li>
       <li><a href="/contact">Contact</a></li>
-      <li><a href="#contact" class="mobile-cta">Book a Consultation</a></li>
+      <li><a href="tel:+61401500778">Call 0401 500 778</a></li>
+      <li><a href="#enquire" class="mobile-cta">Book a Consultation</a></li>
     </ul>
   </nav>
 </header>
 
 <main id="main">
 
-  <!-- ===== HERO ===== -->
-  <section class="hero">
+  <!-- ===== HERO (split: brand copy + first-screen enquiry card) ===== -->
+  <section class="hero hero--split">
     <div class="hero-media" aria-hidden="true">
       <video autoplay muted loop playsinline poster="assets/project-bluestone-lamps.jpg" id="hero-video">
         <source src="https://pub-e0d001739d794a7ba6f60f91603c9bc3.r2.dev/hero.mp4" type="video/mp4" />
@@ -175,23 +251,59 @@
     </div>
 
     <div class="container hero-inner">
-      <div class="hero-copy">
-        <h1 class="hero-headline">
-          Architectural Landscaping,<br />
-          Built With Intent
-        </h1>
-        <p class="hero-lede">
-          ANKS Construction & Landscaping delivers architecturally integrated outdoor environments across residential, commercial and development projects throughout Victoria.
-        </p>
-        <p class="hero-lede">
-          From excavation and infrastructure through to landscape construction, planting and final handover, we create landscapes that complement architecture and stand the test of time.
-        </p>
-        <div class="hero-ctas">
-          <a href="#contact" class="btn btn-pill btn-pill-lg">Book a Consultation</a>
-          <a href="#contact" class="hero-arrow" aria-label="Book a consultation">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>
-          </a>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-headline">
+            Architectural Landscaping,<br />
+            Built With Intent
+          </h1>
+          <p class="hero-lede">
+            ANKS Construction & Landscaping delivers architecturally integrated outdoor environments across residential, commercial and development projects throughout Victoria.
+          </p>
+          <p class="hero-lede hero-lede--more">
+            From excavation and infrastructure through to landscape construction, planting and final handover, we create landscapes that complement architecture and stand the test of time.
+          </p>
+          <div class="hero-ctas">
+            <a href="tel:+61401500778" class="btn btn-pill btn-pill-lg">Call 0401 500 778</a>
+            <a href="tel:+61401500778" class="hero-arrow" aria-label="Call 0401 500 778">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </a>
+          </div>
         </div>
+
+        <!-- First-screen enquiry card. Same Formspree form (mdavgooe) and field names
+             as the ads landing page card, so the lead poller reads it with no change:
+             location -> Suburb, scope -> the message. Four questions, not six: a
+             homepage visitor is browsing, not answering an ad, and every field costs
+             enquiries. Budget is deliberately left to the long form at the bottom - a
+             self-reported band has already misled once (2026-09-16 lead). Phone OR
+             email, enforced with setCustomValidity so the browser blocks an empty
+             pair BEFORE the submit event, which is what fires the GA4 generate_lead. -->
+        <aside class="hero-form-card" id="enquire">
+          <p class="hfc-title">Request a site consultation</p>
+          <p class="hfc-sub">Free and no-obligation. We reply within 24 hours, usually the same day.</p>
+          <form class="git-form" method="POST" action="https://formspree.io/f/mdavgooe" id="anks-home-form">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+            <input type="hidden" name="_subject" value="New enquiry - Homepage (ANKS)" />
+            <input type="hidden" name="_source" value="home-hero" />
+            <input type="hidden" name="landing_url" value="" />
+            <input type="hidden" name="referrer" value="" />
+            <input type="text" name="name" placeholder="Full name *" aria-label="Full name" autocomplete="name" required />
+            <div class="hfc-contact-row">
+              <input type="tel" name="phone" placeholder="Phone" aria-label="Phone" autocomplete="tel" />
+              <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="email" />
+            </div>
+            <p class="hfc-hint">A phone number or email, whichever you prefer.</p>
+            <input type="text" name="location" placeholder="Project suburb *" aria-label="Project suburb" required />
+            <textarea name="scope" rows="2" placeholder="What's involved? *" aria-label="What the project involves" required></textarea>
+            <button type="submit" class="git-submit">Book a Consultation</button>
+          </form>
+          <p class="git-thankyou" id="anks-home-thankyou" hidden>
+            <strong>Thank you.</strong> Your enquiry is in. We'll be in touch within 24 hours, usually the same day.<br /><br />
+            For anything urgent, call <a href="tel:+61401500778">0401 500 778</a>.
+          </p>
+          <p class="hfc-trust">Your details are only used to reply to this enquiry. <a href="privacy.html">Privacy policy</a></p>
+        </aside>
       </div>
     </div>
 
@@ -521,7 +633,7 @@
         team can guide you from concept to completion.
       </p>
       <div class="cta-banner-actions">
-        <a href="mailto:info@anks.com.au?subject=New%20project%20enquiry" class="btn btn-primary cta-banner-btn">Book a Consultation</a>
+        <a href="#enquire" class="btn btn-primary cta-banner-btn">Book a Consultation</a>
         <a href="tel:+61401500778" class="btn btn-ghost-light cta-banner-btn">Call 0401 500 778</a>
       </div>
     </div>
@@ -718,7 +830,7 @@
         <div class="footer-col">
           <p class="footer-col-title">Contact</p>
           <ul>
-            <li><a href="#contact">Book a Consultation</a></li>
+            <li><a href="#enquire">Book a Consultation</a></li>
             <li><a href="tel:+61401500778">0401 500 778</a></li>
             <li><a href="mailto:info@anks.com.au">info@anks.com.au</a></li>
           </ul>
@@ -746,6 +858,58 @@
 <div class="elfsight-app-78897870-15c6-406e-ab78-a98d722f8e98" data-elfsight-app-lazy></div>
 
 <script src="script.js"></script>
+<script>
+  /* First-screen enquiry card: AJAX submit with an inline thank-you, so the visitor
+     stays on the page instead of landing on Formspree's own screen. */
+  (function () {
+    var form = document.getElementById('anks-home-form');
+    if (!form) return;
+    var thankyou = document.getElementById('anks-home-thankyou');
+    var phone = form.querySelector('input[name="phone"]');
+    var email = form.querySelector('input[name="email"]');
+
+    /* Where the visitor arrived from. The lead poller reads click IDs out of these,
+       so a paid visit that lands on the homepage is logged as paid, not organic. */
+    var lu = form.querySelector('input[name="landing_url"]');
+    var rf = form.querySelector('input[name="referrer"]');
+    if (lu) lu.value = window.location.href;
+    if (rf) rf.value = document.referrer || '';
+
+    /* Phone OR email. Held as a validity message on the phone field so the browser
+       refuses an empty pair itself: the submit event never fires, so neither does
+       the GA4 generate_lead listener in the head. An alert() after the event would
+       count every refused attempt as a lead. */
+    function checkContact() {
+      var ok = (phone && phone.value.trim()) || (email && email.value.trim());
+      if (phone) phone.setCustomValidity(ok ? '' : 'Add a phone number or email so we can reply.');
+    }
+    checkContact();
+    if (phone) phone.addEventListener('input', checkContact);
+    if (email) email.addEventListener('input', checkContact);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = form.querySelector('.git-submit');
+      var original = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      function failed() {
+        btn.disabled = false;
+        btn.textContent = original;
+        alert('Something went wrong sending your enquiry. Please call 0401 500 778.');
+      }
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(function (res) {
+        if (!res.ok) { failed(); return; }
+        form.hidden = true;
+        if (thankyou) { thankyou.hidden = false; thankyou.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+      }).catch(failed);
+    });
+  })();
+</script>
 <script src="https://elfsightcdn.com/platform.js" async></script>
 </body>
 </html>
